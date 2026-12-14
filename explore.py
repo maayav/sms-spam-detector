@@ -25,13 +25,7 @@ print(df[df.label == "spam"].sample(10)["text"].to_string())
 print(df[df.label == "ham"].sample(10)["text"].to_string())
 
 # 80/20 split with fixed seed for reproducibility; stratify to preserve ham/spam ratio
-X_train, X_test, y_train, y_test = train_test_split(
-    df["text"],
-    df["label"],
-    test_size=0.2,
-    random_state=42,
-    stratify=df["label"],
-)
+X_train, X_test, y_train, y_test = train_test_split(df["text"],df["label"],test_size=0.2,random_state=42,stratify=df["label"],)
 
 # Verify split sizes and class balance across train and test
 print(len(X_train), len(X_test))
